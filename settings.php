@@ -17,6 +17,15 @@ if ($ADMIN->locate('certificates')) {
     $settingsparent = 'certificates';
 }
 
+if ($settingsparent === 'certificates' && $ADMIN->locate('localplugins')) {
+    $ADMIN->add('localplugins', new admin_externalpage(
+        'local_bulkcertissue_link',
+        get_string('pluginname', 'local_bulkcertissue'),
+        new moodle_url('/local/bulkcertissue/issue.php'),
+        'local/bulkcertissue:issue'
+    ));
+}
+
 $ADMIN->add($settingsparent, new admin_category('local_bulkcertissue_category',
     get_string('pluginname', 'local_bulkcertissue')));
 $ADMIN->add('local_bulkcertissue_category', new admin_externalpage(
