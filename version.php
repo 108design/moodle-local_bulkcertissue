@@ -10,6 +10,7 @@
  */
 
 defined('MOODLE_INTERNAL') || die();
+global $CFG;
 
 $plugin->component = 'local_bulkcertissue';
 $plugin->version = 2026112703;
