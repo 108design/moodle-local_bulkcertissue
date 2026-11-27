@@ -1,0 +1,17 @@
+.local-bulkcertissue-filters {
+    gap: 1rem 1.5rem;
+}
+
+.local-bulkcertissue-filter-field {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.local-bulkcertissue-filter-field select {
+    min-width: 0;
+    max-width: 20rem;
+}
+
+.local-bulkcertissue-filter-actions {
+    gap: .75rem;
+}

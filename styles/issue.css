@@ -1,0 +1,4 @@
+/* Copyright 2026 Andreas Giesen. 108design Software License; see LICENSE.md. */
+.local-bulkcertissue-page-issue #id_targetmode {
+    max-width: calc(100% - 3rem);
+}
