@@ -1,0 +1,4 @@
+# GitHub source archives use the normal installation package profile.
+/.gitattributes export-ignore
+/.github export-ignore
+/docs/branding export-ignore
