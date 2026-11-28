@@ -19,5 +19,10 @@ $plugin->maturity = MATURITY_STABLE;
 $plugin->release = '1.4.0';
 $plugin->supported = [405, 503];
 
-$certificateversion = $CFG->version >= 2025041400 ? 2026111000 : 2025031804;
+$coreversion = $CFG->version ?? (static function() use ($CFG) {
+    // Metadata tools may load this file before the database version is available.
+    require($CFG->dirroot . '/version.php');
+    return $version;
+})();
+$certificateversion = $coreversion >= 2025041400 ? 2026111000 : 2025031804;
 $plugin->dependencies = ['tool_certificate' => $certificateversion, 'mod_coursecertificate' => $certificateversion];
