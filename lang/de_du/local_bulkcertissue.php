@@ -14,7 +14,7 @@ $string['course_help'] = 'Ein Quellkurs liefert Kursfelder, Kursbilder und weite
 $string['csvfile_help'] = 'Lade eine CSV- oder Textdatei mit einem Anmeldenamen pro Zeile oder in der ersten Spalte hoch. Komma und Semikolon sind als Trennzeichen möglich. Verwende keine Kopfzeile.';
 $string['emailbody'] = 'Guten Tag {$a->fullname},
 
-Dein Zertifikat ist als PDF beigefügt.
+dein Zertifikat ist als PDF beigefügt.
 
 Deine Zertifikate findest du auch in Moodle: {$a->mycertificatesurl}';
 $string['emailsubject'] = 'Dein Zertifikat wurde ausgestellt';
