@@ -1,41 +1,49 @@
-# Bulk certificate issue
+<p align="center">
+  <img src="https://cms.108design.com/pluginfile.php/1/theme_boost_union/additionalresources/0/108design-local-bulkcertissue.svg" alt="Bulk Certificate Issue logo" width="125" height="125">
+</p>
 
-Issue certificates for a list of usernames and collect their PDFs in one administrative batch. Use a self-contained template, supply course data to a shared template, or issue through an existing course certificate activity.
+# Bulk Certificate Issue
 
-## Choose the certificate source
+Issue certificates for a list of Moodle usernames and collect their PDFs in one administrative batch. Choose a template from Certificate manager or an existing course certificate activity, with an optional issue date and PDF email delivery.
 
-- **Template from certificate manager:** choose any template you are allowed to issue. An optional **Source course** supplies the course data. Without a source course, include the course details directly in the template; recipient names and the issue date are filled automatically.
-- **Certificate activity from chosen course:** choose a source course, select **Load course activities**, then choose its certificate activity. The activity supplies its template and expiry rules and recognises the issued certificates. Activities using the same template in the same course share their certificate records.
+<details>
+<summary>Screenshots</summary>
 
-## Reuse one base template with Certificate Multitool
+<table>
+<tr>
+<td width="50%" valign="top"><a href="docs/screenshots/course-field-check.png"><img src="docs/screenshots/course-field-check.png" alt="A workshop template uses the selected Field Survey course and passes the referenced course field checks." width="600"></a><br>Use one template with a source course</td>
+<td width="50%" valign="top"><a href="docs/screenshots/pdf-zip-downloads.png"><img src="docs/screenshots/pdf-zip-downloads.png" alt="Three issued certificates with individual PDF links, a complete ZIP download and selected PDF downloads. Email delivery was not requested." width="600"></a><br>Collect PDFs in one place</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="docs/screenshots/missing-course-fields.png"><img src="docs/screenshots/missing-course-fields.png" alt="The course field check lists two missing values in a draft course before certificates are issued or emailed." width="600"></a><br>Find missing values before issuing</td>
+</tr>
+</table>
 
-Certificate Multitool course text and image elements let one base template serve different courses. Select a source course to use its wording, signatures and other supported course data. The values and supported images are saved with the issued certificate. Later course edits do not update existing certificates.
+All examples use fictional Field Studio courses and accounts. Select an image to view it at full size.
 
-**Check course fields** lists the text and image fields referenced by these elements. Missing values, unusable images, deleted fields and fields without a source course block issuing. The check runs again before processing the whole batch, even if it was checked earlier. It creates no certificate or email. Course fields that the template does not use can stay empty.
+</details>
 
-## Issue a batch
+## Course data and Certificate Multitool
 
-1. Open Site administration → Certificates → Bulk certificate issue → Issue certificates.
-2. Choose the source, template or activity, and an optional source course.
-3. Select **Check course fields** and fill any listed missing values.
-4. Enter one username per line or upload a CSV or text file with usernames in its first column. Omit a heading row.
-5. Optionally enable **Issue date** and select today or an earlier date. The selected date uses the issuing administrator’s Moodle time zone. Without a selected date, the actual issue time is used. Date and Flexible Date work without a source course too.
-6. Optionally select **Email certificates as PDF attachments**.
-7. Select **Issue certificates**, review the results and download individual PDFs, all available PDFs as ZIP, or a ZIP of selected entries.
+An optional source course supplies the certificate's course data. With Certificate Multitool text and image elements, one base template can use different wording, signatures and other supported course values for each course. A preflight check lists missing referenced values and blocks the batch before certificates or email are created.
 
-This is manual administrative issuing. Activity access restrictions, grades and completion conditions do not gate the action. The course field check still applies. Course and activity completion, grades and enrolments remain unchanged. The username list determines the recipients; selecting a course does not select its enrolled users.
+You can also issue without a course. Recipient names and the issue date remain dynamic; include all course-specific information directly in the template.
 
-Email is optional and off by default. Each new certificate can receive one email with its stored PDF. The normal issue notification is suppressed for the batch. Reused certificates are not emailed again. A delivery failure is reported separately and leaves the PDF available for download. Existing Moodle email settings continue to apply.
+The separate [administrator guide](docs/admin-guide.md) explains the setup, the two certificate sources, checking course fields, optional email, backdating and central PDF/ZIP downloads.
 
-Existing activity certificates are reused, including expired but unarchived issues. Independent template mode reuses valid, unarchived certificates for the same course, template and source. Without a course, it reuses the corresponding global certificate. **Issue another certificate even when one already exists** creates another certificate and preserves the earlier record and PDF. In activity mode, relative validity starts on the selected issue date; fixed expiry dates remain unchanged.
+## Manual issuing and delivery
 
-A template issued independently is separate from activity automation. Use the activity source when the certificate should count in an existing activity. Other automatic activity issuing and notifications remain independent.
+The username list determines the recipients. This is manual administrative issuing: activity access restrictions, grades and completion conditions do not gate the action. Learning records remain unchanged. Use the activity source when the certificate should be recognised by an existing course activity.
+
+PDF email is optional and off by default. Bulk issuing suppresses the normal issue notification for its action. Existing certificates can be reused without another email, or explicitly reissued while preserving earlier records and PDFs. A delivery failure leaves the issued PDF available for download. Other independent course automation follows its own settings.
+
+Course text and supported images are saved with each new certificate. Later course edits do not update existing certificates. See the guide for expiry rules and the effect of regenerating a PDF after template changes.
 
 ## Installation and permissions
 
 Install in `local/bulkcertissue` and complete the Moodle upgrade. Moodle 4.5–5.3 is supported. On Moodle 4.5, Tool Certificate and Course Certificate build 2025031804 or later are required. On Moodle 5.0–5.3, use their 5.0.12 releases (build 2026111000) or later compatible releases. Install the corresponding Certificate Multitool plugins for templates using their text, image or Flexible Date elements.
 
-The administrator needs `local/bulkcertissue:issue` and native certificate issue permission. A source course also requires course access; activity mode requires `mod/coursecertificate:viewreport`. Batch access uses `local/bulkcertissue:manage`. PDF and ZIP downloads require `local/bulkcertissue:download` and `tool/certificate:viewallcertificates` in the certificate’s course context, or system context for a certificate without a course.
+The administrator needs `local/bulkcertissue:issue` and native certificate issue permission. A source course also requires course access; activity mode requires `mod/coursecertificate:viewreport`. Batch access uses `local/bulkcertissue:manage`. PDF and ZIP downloads require `local/bulkcertissue:download` and `tool/certificate:viewallcertificates` in the certificate's course context, or system context for a certificate without a course.
 
 ## Licence
 
