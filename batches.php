@@ -39,7 +39,9 @@ $PAGE->add_body_class('local-bulkcertissue-page');
 $PAGE->add_body_class('local-bulkcertissue-page-batches');
 $PAGE->set_title(get_string('batches', 'local_bulkcertissue'));
 $PAGE->set_heading(get_string('batches', 'local_bulkcertissue'));
-$PAGE->requires->css(new moodle_url('/local/bulkcertissue/styles/batches.css', ['rev' => 2026112702]));
+$PAGE->requires->css(new moodle_url('/local/bulkcertissue/styles/batches.css', [
+    'rev' => get_config('local_bulkcertissue', 'version'),
+]));
 \local_bulkcertissue\local\context_help::prepare('local/bulkcertissue:manage');
 
 $templates = [0 => get_string('all')] + manager::get_visible_templates();
@@ -94,47 +96,40 @@ if (!$batches) {
 
 $table = new html_table();
 $table->head = [
-    get_string('batchid', 'local_bulkcertissue'),
     get_string('date', 'local_bulkcertissue'),
-    get_string('adminuser', 'local_bulkcertissue'),
     get_string('template', 'local_bulkcertissue'),
-    get_string('inputcount', 'local_bulkcertissue'),
-    get_string('resolvedcount', 'local_bulkcertissue'),
-    get_string('issuedcount', 'local_bulkcertissue'),
-    get_string('alreadyissuedcount', 'local_bulkcertissue'),
-    get_string('failedcount', 'local_bulkcertissue'),
-    get_string('emailsentcount', 'local_bulkcertissue'),
+    get_string('adminuser', 'local_bulkcertissue'),
     get_string('status', 'local_bulkcertissue'),
     get_string('actions', 'local_bulkcertissue'),
 ];
+$table->attributes['class'] = 'generaltable w-100 local-bulkcertissue-batches';
 $table->data = [];
 
 foreach ($batches as $batch) {
     $viewurl = new moodle_url('/local/bulkcertissue/batch.php', ['id' => $batch->id]);
     $zipurl = new moodle_url('/local/bulkcertissue/download.php', ['batchid' => $batch->id, 'sesskey' => sesskey()]);
-    $actions = html_writer::link($viewurl, get_string('viewbatch', 'local_bulkcertissue'));
-    if ($candownload) {
-        $actions .= html_writer::empty_tag('br');
-        $actions .= html_writer::link($zipurl, get_string('downloadzip', 'local_bulkcertissue'));
+    $actions = $OUTPUT->action_icon($viewurl, new pix_icon('t/right', get_string('viewbatch', 'local_bulkcertissue')));
+    if ($candownload && ((int)$batch->issuedcount > 0 || (int)$batch->alreadyissuedcount > 0)) {
+        $actions .= $OUTPUT->action_icon($zipurl, new pix_icon('f/archive', get_string('downloadzip', 'local_bulkcertissue')));
     }
-
+    $scope = json_decode($batch->summaryjson ?? '{}', true) ?: [];
+    $template = html_writer::div(s($scope['templatename'] ?? $templates[$batch->templateid] ?? (string)$batch->templateid));
+    if (isset($scope['component'])) {
+        $template .= html_writer::div(!empty($scope['courseid'])
+            ? s($scope['coursename'] ?? (string)$scope['courseid']) : get_string('nocourse', 'local_bulkcertissue'),
+            'small text-muted');
+    }
+    $statusclass = $batch->status === manager::STATUS_COMPLETEDWITHERRORS ? 'bg-warning text-dark' : 'bg-success text-white';
     $table->data[] = [
-        $batch->id,
-        userdate($batch->timecreated),
-        fullname($batch),
-        s($templates[$batch->templateid] ?? (string)$batch->templateid),
-        (int)$batch->totalinputcount,
-        (int)$batch->resolvedcount,
-        (int)$batch->issuedcount,
-        (int)$batch->alreadyissuedcount,
-        (int)$batch->failedcount,
-        (int)$batch->emailsentcount,
-        manager::status_label((string)$batch->status),
-        $actions,
+        userdate($batch->timecreated, get_string('strftimedatetimeshort', 'langconfig')),
+        $template,
+        s(fullname($batch)),
+        html_writer::span(manager::status_label((string)$batch->status), 'badge ' . $statusclass),
+        html_writer::div($actions, 'local-bulkcertissue-row-actions'),
     ];
 }
 
-echo html_writer::table($table);
+echo html_writer::div(html_writer::table($table), 'table-responsive');
 
 $baseurl = new moodle_url('/local/bulkcertissue/batches.php', [
     'templateid' => $templateid,

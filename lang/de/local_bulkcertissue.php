@@ -30,9 +30,9 @@ $string['csvfile'] = 'Datei mit Anmeldenamen';
 $string['csvfile_help'] = 'Laden Sie eine CSV- oder Textdatei mit einem Anmeldenamen pro Zeile oder in der ersten Spalte hoch. Komma und Semikolon sind als Trennzeichen möglich. Verwenden Sie keine Kopfzeile.';
 $string['date'] = 'Verarbeitungszeitpunkt';
 $string['delivery'] = 'Versand';
-$string['downloadallzip'] = 'Alle verfügbaren PDFs als ZIP herunterladen';
+$string['downloadallzip'] = 'Alle PDFs herunterladen (ZIP)';
 $string['downloadpdf'] = 'PDF herunterladen';
-$string['downloadselectedzip'] = 'Ausgewählte PDFs als ZIP herunterladen';
+$string['downloadselectedzip'] = 'Ausgewählte PDFs herunterladen (ZIP)';
 $string['downloadzip'] = 'ZIP herunterladen';
 $string['emailbody'] = 'Guten Tag {$a->fullname},
 
@@ -64,8 +64,8 @@ $string['help_reissue'] = 'Zertifikate erneut ausstellen';
 $string['help_reissue_article'] = '<p>Standardmäßig wird ein vorhandenes Zertifikat derselben Person, desselben Kurses, derselben Vorlage und derselben Quelle verwendet. Der Aktivitätsmodus folgt der Kursaktivität und erkennt auch abgelaufene, nicht archivierte Zertifikate. Im Vorlagenmodus werden gültige, nicht archivierte Zertifikate verwendet.</p><p><strong>Weiteres Zertifikat ausstellen, auch wenn bereits eines vorhanden ist</strong> erstellt ein neues Zertifikat und erhält das bisherige. Die Kursaktivität erkennt im Aktivitätsmodus das neueste Zertifikat.</p>';
 $string['help_reissue_help'] = 'Die erneute Ausstellung erstellt ein weiteres Zertifikat und erhält das bisherige Zertifikat.';
 $string['help_results'] = 'Ergebnisse und Downloads';
-$string['help_results_article'] = '<p>Unter <strong>Aufträge anzeigen</strong> wählen Sie Zertifikatsvorlage und Status und anschließend <strong>Filter</strong>. Über <strong>Auftrag anzeigen</strong> öffnen Sie die einzelnen Ergebnisse. Beim Blättern bleiben die gewählten Filter erhalten.</p><p>Das Auftragsergebnis hält Kurs, Aktivität oder Vorlage und Ausstellungsdatum zusammen. Prüfen Sie ausgestellte, wiederverwendete und fehlgeschlagene Einträge. Über <strong>PDF herunterladen</strong> erhalten Sie eine einzelne Datei; außerdem können Sie alle oder ausgewählte PDFs als ZIP herunterladen.</p><p>Downloads benötigen das Bulk-Downloadrecht und das native Recht zum Anzeigen aller Zertifikate im betreffenden Kurs. Wiederverwendete Einträge liefern das ursprüngliche Zertifikat mit dessen Datum. Alte Aufträge behalten ihre bisherigen Datensätze und Dateien.</p>';
-$string['help_results_help'] = 'Prüfen Sie das Auftragsergebnis, bevor Sie die PDFs herunterladen.';
+$string['help_results_article'] = '<p>Unter <strong>Aufträge anzeigen</strong> wählen Sie Zertifikatsvorlage und Status und anschließend <strong>Filter</strong>. Die Liste zeigt Verarbeitungszeit, Vorlage mit Quellkurs, ausstellende Person und Status. Über das Symbol <strong>Auftrag anzeigen</strong> öffnen Sie die Ergebnisse; über <strong>ZIP herunterladen</strong> laden Sie den Auftrag herunter. Beim Blättern bleiben die Filter erhalten.</p><p>Auf der Auftragsseite stehen unter <strong>Zertifikate</strong> zuerst die Empfänger/innen mit ihren Ergebnissen. Die Zeilensymbole öffnen ein Zertifikat oder laden es herunter. Name und Anmeldename stehen für niedrige Zeilen in eigenen Spalten. Wählen Sie Einträge einzeln oder alle über die Auswahlbox im Tabellenkopf. Klicken Sie anschließend unter der Liste auf <strong>Ausgewählte PDFs herunterladen (ZIP)</strong>. Mindestens eine Auswahl ist nötig.</p><p>Unter <strong>Auftragsdetails</strong> stehen Zähler, Quelle, Ausstellungsdatum und Versandinformationen. Positive Zahlen für Ausstellung, Wiederverwendung und Versand sind grün; Fehler größer null sind rot. Die Beschriftung benennt jeden Wert zusätzlich. Beide Bereiche sind zunächst geöffnet und lassen sich über ihre Überschriften zuklappen. Bei einem Auftrag mit Fehlern prüfen Sie die Meldungen der Empfänger/innen und die Zähler.</p><p>Downloads benötigen das Bulk-Downloadrecht und das native Recht zum Anzeigen aller Zertifikate im betreffenden Kurs. Wiederverwendete Einträge liefern das ursprüngliche Zertifikat mit dessen Datum. Alte Aufträge behalten ihre Datensätze und Dateien.</p>';
+$string['help_results_help'] = 'Öffnen Sie einen Auftrag für die einzelnen Ergebnisse und Zähler. Wählen Sie einzelne oder alle Zertifikate und laden Sie die ausgewählten PDFs unter der Liste herunter.';
 $string['help_target'] = 'Zertifikatsquelle und Kursdaten';
 $string['help_target_article'] = '<p><strong>Zertifikatsaktivität aus dem gewählten Kurs</strong> verwendet Vorlage und Ablaufregeln der Aktivität. Wählen Sie einen Quellkurs und anschließend <strong>Kursaktivitäten laden</strong>. Die Aktivität erkennt die ausgestellten Zertifikate. Aktivitäten mit derselben Vorlage im selben Kurs teilen sich ihre Ausstellungsdatensätze.</p><p><strong>Vorlage aus der Zertifikatsverwaltung</strong> erlaubt eine unabhängige Vorlagenauswahl. Mit Quellkurs werden dessen Daten übernommen. Ohne Quellkurs müssen die Kursangaben direkt in der Vorlage stehen. Namen und Ausstellungsdatum funktionieren in beiden Fällen.</p><p>Bulk Certificate Issue arbeitet mit <strong>Certificate Multitool</strong> zusammen: Eine gemeinsame Basisvorlage kann gespeicherte Texte und Bilder aus verschiedenen Quellkursen verwenden. Die Kurswerte werden bei der Ausstellung gespeichert. Spätere Kursänderungen aktualisieren bestehende Zertifikate nicht.</p><p>Die unabhängige Vorlagenausstellung ist von der automatischen Aktivitätsausstellung getrennt. Wählen Sie die Aktivitätsquelle, wenn das Zertifikat in einer vorhandenen Aktivität zählen soll.</p>';
 $string['help_target_help'] = 'Wählen Sie die Herkunft der Vorlage. Der optionale Quellkurs liefert die Kursdaten.';
@@ -153,3 +153,9 @@ $string['usernames'] = 'Anmeldenamen';
 $string['usernames_help'] = 'Geben Sie einen Anmeldenamen pro Zeile ein.';
 $string['viewbatch'] = 'Auftrag anzeigen';
 $string['viewbatches'] = 'Aufträge anzeigen';
+
+$string['batchcertificates'] = 'Zertifikate';
+
+$string['recipient'] = 'Empfänger/in';
+
+$string['selectcertificatesfirst'] = 'Wählen Sie mindestens ein Zertifikat und anschließend „Ausgewählte PDFs herunterladen (ZIP)“.';

@@ -11,20 +11,50 @@ Use Bulk certificate issue to create certificates for a list of Moodle usernames
 | Certificate manager template | The layout, fixed text, recipient name and date | A reusable workshop certificate |
 | Bulk certificate issue | The source course, certificate source, recipients and issue date | Issue the Field Survey certificate to three usernames |
 
+The screenshots below use fictional Field Studio courses and accounts. Select an image to view it at full size.
+
 The flow is **course values → template elements → certificates for the submitted usernames**. Course selection supplies data; it does not select recipients.
 
 For example, Field Survey and Field Photography can share a template. Each course has its own workshop title and topics. Select Field Survey when issuing the first batch, then Field Photography for the next. Each certificate uses the selected course's values while retaining the same layout.
 
+## Choose the plugins for your certificate
+
+Certificate Multitool is a family of separate plugins. A course field stores a value; a certificate element places that value in the PDF. For course-specific text or images, install both parts of the corresponding pair.
+
+| Plugin on GitHub | Concrete role |
+| --- | --- |
+| [Multiline course field](https://github.com/108design/moodle-customfield_multiline) | Adds a multiline field to course settings. An editor enters the workshop title or learning topics here. It stores content and supported formatting choices. |
+| [Course text certificate element](https://github.com/108design/moodle-certificateelement_coursefieldtext) | Selects that multiline field in the template and controls its position, width and typography. Install it together with the multiline course field. |
+| [Image course field](https://github.com/108design/moodle-customfield_courseimage) | Adds one image upload to course settings, for example a signatory's signature. |
+| [Course image certificate element](https://github.com/108design/moodle-certificateelement_coursefieldimg) | Selects the image field and places its image in the certificate. It can also use an internal image from a native textarea field. A standard template Image element uses a fixed template image instead. |
+| [Flexible Date](https://github.com/108design/moodle-certificateelement_flexdate) | Controls how issue or expiry dates are formatted, including language and custom formats. It works independently of the text and image pairs. |
+
+For a certificate with course-specific wording, start with the text pair. Add the image pair when an image varies between courses. Flexible Date is optional; the native Date element can also show the issue date chosen in Bulk certificate issue.
+
+[Certificate manager (`tool_certificate`)](https://github.com/moodleworkplace/moodle-tool_certificate) owns the templates, issued certificate records and PDFs. [Course certificate (`mod_coursecertificate`)](https://github.com/moodleworkplace/moodle-mod_coursecertificate) adds the course activity that uses one of those templates. Bulk certificate issue requires both parent plugins and provides the central administrative issuing and download workflow. The source-course mode lets it supply course values to a shared template without opening each course activity.
+
+For detailed text formatting and template setup, see the Multitool's separate [administrator guide](https://github.com/108design/moodle-certificateelement_coursefieldtext/blob/main/docs/ADMINISTRATOR_GUIDE.md).
+
 ## Prepare a reusable template
 
-1. Create the course custom fields that hold the variable certificate information. For multiline wording, use **Certificate Multitool – Custom Field** (`customfield_multiline`).
+1. Create the course custom fields that hold the variable certificate information. For multiline wording, use [the multiline course field](https://github.com/108design/moodle-customfield_multiline) (`customfield_multiline`).
 2. Fill the fields in each source course's settings. Decide which information belongs in the course and which stays fixed in the template.
-3. In Certificate manager, add **Certificate Multitool – Cert. Element** (`certificateelement_coursefieldtext`) for each course text block. Select its course field and set the position, width, font and alignment.
-4. For a course-specific signature or image, add the **Image from course field** element (`certificateelement_coursefieldimg`) with a supported course image field. Install its corresponding course field plugin where needed. A standard template Image element uses its template image instead.
+3. In Certificate manager, add [the course text element](https://github.com/108design/moodle-certificateelement_coursefieldtext) (`certificateelement_coursefieldtext`) for each course text block. Select its course field and set the position, width, font and alignment.
+4. For a course-specific signature or image, add the [course image element](https://github.com/108design/moodle-certificateelement_coursefieldimg) (`certificateelement_coursefieldimg`) with a supported course image field. Install its corresponding course field plugin where needed. A standard template Image element uses its template image instead.
 5. Add the recipient name and a date element configured to show the **issue date**. Date and Flexible Date can both display the date chosen during bulk issuing. A date element configured for another date source continues to show that source.
 6. Preview the template with a representative course. Check long wording as well as short wording. A designer's preview course is only a preview setting: choose the actual source course again in Bulk certificate issue.
 
-The Multitool plugins are separately installed components. Bulk certificate issue can also use an ordinary, self-contained certificate template.
+### Example: course values and their template element
+
+In **Field Survey → Settings → Certificate information**, the administrator has saved a workshop title and learning topics. These fields hold the content for this course; another course can supply different values to the same template.
+
+[![The Field Survey course settings contain the workshop title and learning topics, with text mode and alignment options.](screenshots/course-values.png)](screenshots/course-values.png)
+
+In the **Workshop certificate** template, the text element selects **Workshop title (fs_certificate_title)**. The field identifier connects the element to the course value. Set a separate element to **Learning topics (fs_certificate_topics)**. The element controls the placement and typography; the selected source course supplies the content when issuing.
+
+[![The Workshop title certificate element selects the corresponding course field. Preview course is a separate designer setting.](screenshots/template-course-field.png)](screenshots/template-course-field.png)
+
+Bulk certificate issue can also use an ordinary, self-contained certificate template.
 
 ## Choose the certificate source
 
@@ -41,14 +71,29 @@ Activity mode uses the activity's actual template and expiry rules. Its certific
 
 ## Check and issue
 
-1. Select **Check course fields**. It lists the course text and image fields referenced by the selected template and identifies missing values, deleted fields or unusable images. Fill the listed values in the source course and check again. Unused fields can stay empty.
+1. Select **Check course fields**. It lists the fields referenced by the selected template’s Multitool text and image elements and identifies missing values, deleted fields or unusable images. Fill the listed values in the source course and check again. Unused fields can stay empty.
 2. Enter one username per line. Alternatively, upload a CSV or text file with usernames in the first column and no heading row.
 3. Leave **Issue date** disabled for the actual issue time, or enable it and choose today or an earlier date. The selected day uses the issuing administrator's Moodle time zone. In activity mode, relative validity starts on this date; a fixed expiry date remains fixed.
 4. Leave **Email certificates as PDF attachments** off for download-only delivery. Select it if each newly issued certificate should receive one PDF email.
 5. Select **Issue certificates**. The course field check runs again before the batch creates certificates or sends email. Any missing required course value blocks the whole batch.
-6. Review the result and download individual PDFs, all available PDFs as a ZIP, or a ZIP containing selected entries. Use **View batches** to return to earlier results.
 
 This is manual administrative issuing. It does not require activity access restrictions, grades or completion conditions to be met, and it does not change enrolments, grades or learning records. Check the recipient list and your organisation's issuing rules before submitting it.
+
+The check reports the referenced fields before any certificate is created. In this example, the draft course has neither required value. Complete those course settings, then check again.
+
+[![The preflight lists the missing workshop title and learning topics and asks the administrator to complete them before issuing.](screenshots/missing-course-fields.png)](screenshots/missing-course-fields.png)
+
+## Review results and collect PDFs
+
+**View batches** shows the processing time, template and source course, issuing administrator, status and actions. Use the arrow to open a batch or the archive icon to download its available PDFs as a ZIP. A **Completed with errors** status is a reason to open the batch and inspect its results.
+
+[![The batch overview shows a completed batch and one completed with errors, with compact arrow and ZIP actions.](screenshots/batches.png)](screenshots/batches.png)
+
+Each batch opens with its **Certificates** list. Use the row icons to download or view one PDF. Select individual certificates or use the checkbox in the heading to select all, then choose **Download selected PDFs (ZIP)** below the list.
+
+[![Three certificates are selected in separate recipient and username columns, with one selected ZIP download below and the batch details section beneath it.](screenshots/pdf-zip-downloads.png)](screenshots/pdf-zip-downloads.png)
+
+**Batch details** below the list contains counts, dates, source and delivery information. Positive issued, reused and emailed totals are green; errors above zero are red. Other totals and zero values retain the normal text colour. Both sections start expanded; select a heading to collapse its section.
 
 ## Existing certificates, email and later edits
 

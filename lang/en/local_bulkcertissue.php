@@ -30,9 +30,9 @@ $string['csvfile'] = 'Username file';
 $string['csvfile_help'] = 'Upload a CSV or text file with one username per line or in its first column. Commas and semicolons are supported. Omit a heading row.';
 $string['date'] = 'Processing time';
 $string['delivery'] = 'Delivery';
-$string['downloadallzip'] = 'Download all available PDFs as ZIP';
+$string['downloadallzip'] = 'Download all PDFs (ZIP)';
 $string['downloadpdf'] = 'Download PDF';
-$string['downloadselectedzip'] = 'Download selected PDFs as ZIP';
+$string['downloadselectedzip'] = 'Download selected PDFs (ZIP)';
 $string['downloadzip'] = 'Download ZIP';
 $string['emailbody'] = 'Hello {$a->fullname},
 
@@ -64,8 +64,8 @@ $string['help_reissue'] = 'Reissue certificates';
 $string['help_reissue_article'] = '<p>By default, an existing certificate for the same person, course, template and source is reused. Activity mode follows the course activity lookup and recognises unarchived issues even if they have expired. Template mode reuses valid, unarchived issues.</p><p><strong>Issue another certificate even when one already exists</strong> creates a new certificate and preserves the previous one. In activity mode the native course activity recognises the latest certificate.</p>';
 $string['help_reissue_help'] = 'Reissuing creates another certificate and preserves the previous certificate.';
 $string['help_results'] = 'Results and downloads';
-$string['help_results_article'] = '<p>In <strong>View batches</strong>, filter by certificate template and status, then select <strong>Filter</strong>. Open <strong>View batch</strong> for the individual results. Pages of results retain the selected filters.</p><p>The batch result keeps the selected course, activity or template and issue date together. Review issued, reused and failed entries. Use <strong>Download PDF</strong> for one entry, or download all or selected PDFs as a ZIP.</p><p>Downloads require the Bulk download permission and native permission to view all certificates in the relevant course. A reused entry downloads the original certificate with its original date. Existing historical batches keep their original records and files.</p>';
-$string['help_results_help'] = 'Review the batch results before downloading the PDFs.';
+$string['help_results_article'] = '<p>In <strong>View batches</strong>, filter by certificate template and status, then select <strong>Filter</strong>. The list shows the processing time, template and source course, issuing administrator and status. Use the <strong>View batch</strong> icon to inspect results or the <strong>Download ZIP</strong> icon to download the batch. Pages retain the selected filters.</p><p>On the batch page, <strong>Certificates</strong> lists recipients and their results first. The row icons open or download an individual certificate. Name and username have separate columns to keep each row short. Select entries individually or select all using the checkbox in the table heading, then choose <strong>Download selected PDFs (ZIP)</strong> below the list. The download requires at least one selection.</p><p>The <strong>Batch details</strong> section contains counts, the source, issue date and delivery information. Positive issued, reused and emailed totals are green; errors above zero are red. The labels also identify each total. Both sections start expanded; use their headings to collapse them. If a batch completed with errors, review its recipient messages and counts.</p><p>Downloads require the Bulk download permission and native permission to view all certificates in the relevant course. Reused entries provide the original certificate with its original date. Existing historical batches retain their records and files.</p>';
+$string['help_results_help'] = 'Open a batch to review recipient results and counts. Select individual certificates or all entries, then download the selected PDFs below the list.';
 $string['help_target'] = 'Certificate source and course data';
 $string['help_target_article'] = '<p><strong>Certificate activity from chosen course</strong> uses the selected activity’s template and expiry rules. Choose a source course and select <strong>Load course activities</strong>. The activity recognises the issued certificates. Activities using the same template in the same course share their certificate records.</p><p><strong>Template from certificate manager</strong> lets you choose a template independently. With a source course, it uses that course’s data. Without a source course, course details must be written directly in the template. Recipient names and the issue date work in both cases.</p><p>Bulk Certificate Issue works with <strong>Certificate Multitool</strong>: one base template can use saved text and images from different source courses. Course field values are saved when the certificate is issued. Later course edits do not update existing certificates.</p><p>A template issued independently is separate from automatic activity issuing. Choose the activity source when the certificate should count in an existing activity.</p>';
 $string['help_target_help'] = 'Choose where the template comes from. The optional source course supplies course data.';
@@ -153,3 +153,9 @@ $string['usernames'] = 'Usernames';
 $string['usernames_help'] = 'Paste one username per line.';
 $string['viewbatch'] = 'View batch';
 $string['viewbatches'] = 'View batches';
+
+$string['batchcertificates'] = 'Certificates';
+
+$string['recipient'] = 'Recipient';
+
+$string['selectcertificatesfirst'] = 'Select at least one certificate, then choose Download selected PDFs (ZIP).';

@@ -15,3 +15,51 @@
 .local-bulkcertissue-filter-actions {
     gap: .75rem;
 }
+
+.local-bulkcertissue-row-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: .25rem;
+    white-space: nowrap;
+}
+
+.local-bulkcertissue-row-actions .icon {
+    margin: 0;
+}
+
+/* The group owns spacing; native links otherwise add the mx-1 utility on both sides. */
+.local-bulkcertissue-row-actions .action-icon {
+    margin: 0 !important;
+}
+
+.local-bulkcertissue-items td {
+    vertical-align: middle;
+    padding: .5rem .75rem;
+}
+
+.local-bulkcertissue-items-selectable th:first-child,
+.local-bulkcertissue-items-selectable td:first-child,
+.local-bulkcertissue-items-with-actions th:last-child,
+.local-bulkcertissue-items-with-actions td:last-child,
+.local-bulkcertissue-batches th:last-child,
+.local-bulkcertissue-batches td:last-child {
+    width: 1%;
+    white-space: nowrap;
+}
+
+.local-bulkcertissue-downloads {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+}
+
+.local-bulkcertissue-page-batch .mform > fieldset {
+    margin-bottom: 1.5rem;
+}
+
+.local-bulkcertissue-page-batch .mform .fcontainer {
+    padding-top: .75rem;
+}

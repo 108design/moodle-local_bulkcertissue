@@ -121,6 +121,9 @@ $tabs[] = html_writer::tag('li', html_writer::link(
 ), ['class' => 'nav-item']);
 echo html_writer::tag('ul', implode('', $tabs), ['class' => 'nav nav-tabs mb-3 local-bulkcertissue-tabs']);
 
+if ($checkerror !== '' || $checkrows !== null) {
+    echo html_writer::start_div('local-bulkcertissue-preflight mb-4');
+}
 if ($checkerror !== '') {
     echo $OUTPUT->notification($checkerror, 'warning');
 } else if ($checkrows !== null) {
@@ -138,6 +141,9 @@ if ($checkerror !== '') {
         }
         echo html_writer::table($table);
     }
+}
+if ($checkerror !== '' || $checkrows !== null) {
+    echo html_writer::end_div();
 }
 $form->display();
 echo \local_bulkcertissue\local\context_help::render();

@@ -24,6 +24,10 @@ $batchid = required_param('batchid', PARAM_INT);
 $itemids = optional_param_array('itemids', [], PARAM_INT);
 
 $batch = manager::get_batch($batchid);
+if (optional_param('downloadselected', false, PARAM_BOOL) && !$itemids) {
+    redirect(new moodle_url('/local/bulkcertissue/batch.php', ['id' => $batchid]),
+        get_string('selectcertificatesfirst', 'local_bulkcertissue'), null, \core\output\notification::NOTIFY_WARNING);
+}
 $itemid = optional_param('itemid', 0, PARAM_INT);
 if ($itemid) {
     $file = manager::item_file($batchid, $itemid);

@@ -12,10 +12,11 @@ Issue certificates for a list of Moodle usernames and collect their PDFs in one 
 <table>
 <tr>
 <td width="50%" valign="top"><a href="docs/screenshots/course-field-check.png"><img src="docs/screenshots/course-field-check.png" alt="A workshop template uses the selected Field Survey course and passes the referenced course field checks." width="600"></a><br>Use one template with a source course</td>
-<td width="50%" valign="top"><a href="docs/screenshots/pdf-zip-downloads.png"><img src="docs/screenshots/pdf-zip-downloads.png" alt="Three issued certificates with individual PDF links, a complete ZIP download and selected PDF downloads. Email delivery was not requested." width="600"></a><br>Collect PDFs in one place</td>
+<td width="50%" valign="top"><a href="docs/screenshots/pdf-zip-downloads.png"><img src="docs/screenshots/pdf-zip-downloads.png" alt="Three issued certificates in compact recipient and username columns, with PDF icons, one selected ZIP download and collapsible batch details." width="600"></a><br>Collect PDFs in one place</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><a href="docs/screenshots/missing-course-fields.png"><img src="docs/screenshots/missing-course-fields.png" alt="The course field check lists two missing values in a draft course before certificates are issued or emailed." width="600"></a><br>Find missing values before issuing</td>
+<td width="50%" valign="top"><a href="docs/screenshots/batches.png"><img src="docs/screenshots/batches.png" alt="A compact batch overview shows status and distinct open-batch and ZIP actions. Detailed counters belong to the individual batch." width="600"></a><br>Review batches at a glance</td>
 </tr>
 </table>
 
