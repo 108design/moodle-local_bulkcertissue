@@ -18,8 +18,8 @@ defined('MOODLE_INTERNAL') || die();
 /**
  * Exercise the native certificate workflow using synthetic recipients.
  *
- * @covers \local_bulkcertissue\local\manager
  */
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_bulkcertissue\local\manager::class)]
 final class workflow_test extends \advanced_testcase {
     /** Issue, reuse and collect certificates without sending email. */
     public function test_issue_reuse_sources_and_downloads(): void {
@@ -83,7 +83,7 @@ final class workflow_test extends \advanced_testcase {
         $this->assertTrue($packer->archive_to_pathname($files, $archive));
         $this->assertCount(1, $packer->list_files($archive));
         $contexts = \local_bulkcertissue\privacy\provider::get_contexts_for_userid($user->id)->get_contextids();
-        $this->assertContains(\context_system::instance()->id, $contexts);
+        $this->assertContains(\context_system::instance()->id, array_map('intval', $contexts));
         $this->assertEquals(0, $batch->emailsentcount);
         $this->assertEquals(0, $coursebatch->emailsentcount);
     }
