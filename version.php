@@ -13,10 +13,10 @@ defined('MOODLE_INTERNAL') || die();
 global $CFG;
 
 $plugin->component = 'local_bulkcertissue';
-$plugin->version = 2026112803;
+$plugin->version = 2026112900;
 $plugin->requires = 2024100700.00; // Moodle 4.5.
 $plugin->maturity = MATURITY_STABLE;
-$plugin->release = '1.5.0';
+$plugin->release = '1.6.0';
 $plugin->supported = [405, 503];
 
 $coreversion = $CFG->version ?? (static function() use ($CFG) {
