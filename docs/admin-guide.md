@@ -2,6 +2,18 @@
 
 Use Bulk certificate issue to create certificates for a list of Moodle usernames and collect the PDFs in one place. A source course can supply the wording and images, so one certificate template can serve several courses.
 
+## Start a batch
+
+Open **"Site administration" → "Certificates" → "Bulk certificate issue" → "Issue certificates"**. Choose **"Template from certificate manager"**, select a certificate template and enter one username per line. A source course is optional; select it when the template needs course data. Enable **"Issue date"** to choose an earlier date. Leave **"Email certificates as PDF attachments"** off when you want to collect the PDFs yourself.
+
+[![Choose a manager template and enter three fictional usernames, with issue date and PDF email options visible.](screenshots/issue-template-recipients.jpg)](screenshots/issue-template-recipients.jpg)
+
+For a prepared list, choose **"Upload file"** under **"Input mode"**. Upload a CSV or text file with usernames in its first column and no heading row. This example uses the **Field Survey** source course and **Workshop certificate** template.
+
+[![The upload option contains the selected CSV recipient list for the Field Survey course and Workshop certificate template.](screenshots/issue-file-upload.jpg)](screenshots/issue-file-upload.jpg)
+
+Select **"Check course fields"** if the template uses course values. Review the recipients, date and email choice, then select **"Issue certificates"**. The sections below explain template setup, the two certificate sources and the checks before issuing.
+
 ## How the parts fit together
 
 | Part | What the administrator sets up | Example |
@@ -64,6 +76,8 @@ Open **Site administration → Certificates → Bulk certificate issue → Issue
 | --- | --- | --- |
 | **Template from certificate manager** | You want to issue directly from a template | A template and, if it needs course values, a source course |
 | **Certificate activity from chosen course** | The certificate should belong to an existing course certificate activity | A source course, **Load course activities**, then its certificate activity |
+
+[![The chosen Field Survey course supplies its existing Workshop certificate activity, with recipients and optional PDF email on the same form.](screenshots/issue-course-activity.jpg)](screenshots/issue-course-activity.jpg)
 
 Activity mode uses the activity's actual template and expiry rules. Its certificate records are recognised by the course activity. Activities using the same template in the same course share their issued certificates. Direct template issuing remains separate from activity automation.
 

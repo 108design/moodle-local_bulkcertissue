@@ -6,16 +6,25 @@
 
 Issue certificates for a list of Moodle usernames and collect their PDFs in one administrative batch. Choose a template from Certificate manager or an existing course certificate activity, with an optional issue date and PDF email delivery.
 
+Start at **"Site administration" → "Certificates" → "Bulk certificate issue" → "Issue certificates"**. Choose the certificate source and template, then enter usernames or upload a recipient list.
+
 <details>
 <summary>Screenshots</summary>
 
 <table>
 <tr>
-<td width="50%" valign="top"><a href="docs/screenshots/course-field-check.png"><img src="docs/screenshots/course-field-check.png" alt="A workshop template uses the selected Field Survey course and passes the referenced course field checks." width="600"></a><br>Use one template with a source course</td>
-<td width="50%" valign="top"><a href="docs/screenshots/pdf-zip-downloads.png"><img src="docs/screenshots/pdf-zip-downloads.png" alt="Three issued certificates in compact recipient and username columns, with PDF icons, one selected ZIP download and collapsible batch details." width="600"></a><br>Collect PDFs in one place</td>
+<td width="50%" valign="top"><a href="docs/screenshots/issue-template-recipients.jpg"><img src="docs/screenshots/issue-template-recipients.jpg" alt="The issue form with a Certificate manager template, three fictional usernames, an earlier issue date and optional PDF email." width="600"></a><br>Choose a template and enter recipients</td>
+<td width="50%" valign="top"><a href="docs/screenshots/issue-file-upload.jpg"><img src="docs/screenshots/issue-file-upload.jpg" alt="The issue form uses the Field Survey course and Workshop certificate template with a CSV recipient list selected." width="600"></a><br>Upload a recipient list</td>
 </tr>
 <tr>
+<td width="50%" valign="top"><a href="docs/screenshots/issue-course-activity.jpg"><img src="docs/screenshots/issue-course-activity.jpg" alt="The Field Survey course and its Workshop certificate activity are selected, with recipients and delivery options on the same form." width="600"></a><br>Use a course certificate activity</td>
+<td width="50%" valign="top"><a href="docs/screenshots/course-field-check.png"><img src="docs/screenshots/course-field-check.png" alt="A workshop template uses the selected Field Survey course and passes the referenced course field checks." width="600"></a><br>Use one template with a source course</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="docs/screenshots/pdf-zip-downloads.png"><img src="docs/screenshots/pdf-zip-downloads.png" alt="Three issued certificates in compact recipient and username columns, with PDF icons, one selected ZIP download and collapsible batch details." width="600"></a><br>Collect PDFs in one place</td>
 <td width="50%" valign="top"><a href="docs/screenshots/missing-course-fields.png"><img src="docs/screenshots/missing-course-fields.png" alt="The course field check lists two missing values in a draft course before certificates are issued or emailed." width="600"></a><br>Find missing values before issuing</td>
+</tr>
+<tr>
 <td width="50%" valign="top"><a href="docs/screenshots/batches.png"><img src="docs/screenshots/batches.png" alt="A compact batch overview shows status and distinct open-batch and ZIP actions. Detailed counters belong to the individual batch." width="600"></a><br>Review batches at a glance</td>
 </tr>
 </table>
