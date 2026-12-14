@@ -136,34 +136,18 @@ the minimum technical information described in the applicable documentation to
 issue, activate, validate, refresh, release or revoke an entitlement. Interfering
 with that process does not create a right to use the affected feature.
 
-## 9. Term and termination
+## 9. End of rights
 
-This license applies until terminated. Rights under it terminate automatically
-if the Licensee materially breaches these terms and does not cure the breach
-within 30 days after receiving notice, unless the breach is incapable of cure.
-Upon termination, use of the Software must cease and copies must be deleted,
-except for archival copies required by law. Sections intended by their nature to
-survive termination remain effective.
+When an entitlement ends, only use dependent on that entitlement ends. Other rights and your content remain unaffected. Termination for good cause follows applicable law. A breach does not automatically end your rights. Before terminating for a material breach you can remedy, the Author must describe the breach to you and give you a reasonable period of at least 30 days from receipt of the notice to remedy it. The Author may terminate on this ground only if that period expires without remedy, unless the law permits immediate termination. Once all usage rights end, stop using the affected Software and delete affected copies, subject to independent rights of use or retention and legal retention duties.
 
-## 10. Warranty and liability
+## 10. Remedies and liability
 
-To the maximum extent permitted by applicable law, beta and no-charge versions
-are provided without contractual guarantees and without a promise of fitness for
-a particular purpose. Nothing in this license excludes or limits liability that
-cannot legally be excluded or limited, including liability for intent, gross
-negligence, injury to life, body or health, fraud, or mandatory product-liability
-law. Any further warranty, remedies and liability for a paid entitlement are
-governed by the applicable order, terms of sale and mandatory law.
+Statutory remedies and liability rules apply. Agreed services and guarantees remain in place.
 
-## 11. Governing law and severability
+## 11. Governing law
 
-This license is governed by the laws of the Federal Republic of Germany,
-excluding its conflict-of-law rules and the UN Convention on Contracts for the
-International Sale of Goods, to the extent that this choice is legally
-permitted. Mandatory consumer protections remain unaffected. If any provision is
-invalid or unenforceable, the remaining provisions continue in effect.
+German law applies, excluding the UN Convention on Contracts for the International Sale of Goods. Consumers retain mandatory protection under the law otherwise applicable, particularly in their country of habitual residence. Statutory jurisdiction rules apply. Individual agreements take precedence. Statutory rules replace invalid terms.
 
 ## 12. Contact
 
-Questions, permissions and commercial arrangements:
-Andreas Giesen — andreas@108design.com
+Andreas Giesen, 108design, andreas@108design.com

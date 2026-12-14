@@ -47,6 +47,9 @@
 "/docs/screenshots/batches.png" -export-ignore -export-subst
 "/docs/screenshots/course-field-check.png" -export-ignore -export-subst
 "/docs/screenshots/course-values.png" -export-ignore -export-subst
+"/docs/screenshots/issue-course-activity.jpg" -export-ignore -export-subst
+"/docs/screenshots/issue-file-upload.jpg" -export-ignore -export-subst
+"/docs/screenshots/issue-template-recipients.jpg" -export-ignore -export-subst
 "/docs/screenshots/missing-course-fields.png" -export-ignore -export-subst
 "/docs/screenshots/pdf-zip-downloads.png" -export-ignore -export-subst
 "/docs/screenshots/template-course-field.png" -export-ignore -export-subst
