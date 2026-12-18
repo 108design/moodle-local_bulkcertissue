@@ -42,13 +42,13 @@ class issue_form extends \moodleform {
         $mform->setType('targetmode', PARAM_ALPHA);
         $mform->addElement('html', \html_writer::span(\local_bulkcertissue\local\context_help::icon('target'),
             'local-bulkcertissue-help-inline', ['data-bulkcertissue-control' => 'targetmode']));
-        $mform->addElement('select', 'cmid', get_string('certificateactivity', 'local_bulkcertissue'),
+        $mform->addElement('autocomplete', 'cmid', get_string('certificateactivity', 'local_bulkcertissue'),
             [0 => get_string('choose')] + ($this->_customdata['activities'] ?? []));
         $mform->setType('cmid', PARAM_INT);
         $mform->hideIf('cmid', 'targetmode', 'eq', 'template');
         $mform->addHelpButton('cmid', 'certificateactivity', 'local_bulkcertissue');
 
-        $mform->addElement('select', 'templateid', get_string('template', 'local_bulkcertissue'), $templates);
+        $mform->addElement('autocomplete', 'templateid', get_string('template', 'local_bulkcertissue'), $templates);
         $mform->setType('templateid', PARAM_INT);
         $mform->hideIf('templateid', 'targetmode', 'eq', 'activity');
         $mform->addHelpButton('templateid', 'template', 'local_bulkcertissue');
