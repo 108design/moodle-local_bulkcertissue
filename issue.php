@@ -53,6 +53,7 @@ if ($courseid) {
     }
 }
 $form = new issue_form($pageurl, ['templates' => $templates, 'activities' => $activities]);
+$completionrows = null;
 $checkrows = null;
 $checkerror = '';
 if (optional_param('checktemplate', false, PARAM_BOOL) && $form->is_submitted()) {
@@ -87,24 +88,40 @@ if ($data = $form->get_data()) {
         throw new moodle_exception('invalidinput', 'local_bulkcertissue');
     }
 
-    $batch = manager::process_batch(
-        (int)$USER->id,
-        $data->targetmode === 'template' ? (int)$data->templateid : 0,
-        (string)$data->inputmethod,
-        $rawinput,
-        !empty($data->sendemail),
-        !empty($data->reissue),
-        (int)$data->issuedate,
-        (int)$data->courseid,
-        $data->targetmode === 'activity' ? (int)$data->cmid : 0
-    );
+    $reviewed = true;
+    if (!empty($data->usecompletiondate)) {
+        $target = \local_bulkcertissue\local\target::resolve((int)$data->courseid,
+            $data->targetmode === 'activity' ? (int)$data->cmid : 0,
+            $data->targetmode === 'template' ? (int)$data->templateid : 0);
+        $completionrows = \local_bulkcertissue\local\completion_date::inspect($target, $rawinput,
+            $data->inputmethod, !empty($data->reissue));
+        // Bind the preview to the current source, recipients, options and stored dates.
+        $review = hash('sha256', json_encode([$completionrows, $target->course->id, $target->cmid,
+            $target->template->get_id(), $data->inputmethod, !empty($data->reissue), !empty($data->sendemail)]));
+        $reviewed = hash_equals($review, (string)($data->completionreview ?? ''));
+        $form->set_completion_review($review);
+    }
+    if ($reviewed) {
+        $batch = manager::process_batch(
+            (int)$USER->id,
+            $data->targetmode === 'template' ? (int)$data->templateid : 0,
+            (string)$data->inputmethod,
+            $rawinput,
+            !empty($data->sendemail),
+            !empty($data->reissue),
+            (int)($data->issuedate ?? 0),
+            (int)$data->courseid,
+            $data->targetmode === 'activity' ? (int)$data->cmid : 0,
+            !empty($data->usecompletiondate)
+        );
 
-    redirect(
-        new moodle_url('/local/bulkcertissue/batch.php', ['id' => $batch->id]),
-        get_string('resultsummary', 'local_bulkcertissue'),
-        null,
-        \core\output\notification::NOTIFY_SUCCESS
-    );
+        redirect(
+            new moodle_url('/local/bulkcertissue/batch.php', ['id' => $batch->id]),
+            get_string('resultsummary', 'local_bulkcertissue'),
+            null,
+            \core\output\notification::NOTIFY_SUCCESS
+        );
+    }
 }
 
 echo $OUTPUT->header();
@@ -144,6 +161,19 @@ if ($checkerror !== '') {
 }
 if ($checkerror !== '' || $checkrows !== null) {
     echo html_writer::end_div();
+}
+if ($completionrows !== null) {
+    echo $OUTPUT->heading(get_string('completionpreview', 'local_bulkcertissue'), 2);
+    echo $OUTPUT->notification(get_string('completionpreview_help', 'local_bulkcertissue'), 'warning', false);
+    $table = new html_table();
+    $table->head = [get_string('username'), get_string('status', 'local_bulkcertissue'),
+        get_string('issuedate', 'local_bulkcertissue')];
+    foreach ($completionrows as $row) {
+        $table->data[] = [s($row['username']), get_string($row['status'] === 'issued' ? 'completionready' :
+            'itemstatus_' . $row['status'], 'local_bulkcertissue'),
+            $row['timestamp'] ? userdate($row['timestamp']) : ''];
+    }
+    echo html_writer::div(html_writer::table($table), 'table-responsive');
 }
 $form->display();
 echo \local_bulkcertissue\local\context_help::render();

@@ -97,6 +97,14 @@ The check reports the referenced fields before any certificate is created. In th
 
 [![The preflight lists the missing workshop title and learning topics and asks the administrator to complete them before issuing.](screenshots/missing-course-fields.png)](screenshots/missing-course-fields.png)
 
+### Course completion dates
+
+Select "Use each participant’s course completion date" beside "Issue date" to date new certificates from each participant’s stored Moodle course completion timestamp. Select a source course in template mode, or load a course and choose its certificate activity. The option starts off and disables the manual date controls while selected.
+
+Submit the form to review the recipients and dates, then submit it again to confirm. Participants without a stored, positive completion timestamp at or before the current time are listed as skipped and receive no new certificate. Changes to the source, recipients or options require another review. The stored timestamp is used exactly; dates are displayed in your Moodle time zone. Relative activity expiry starts at that timestamp, while fixed expiry dates stay unchanged. Existing reusable certificates keep their original dates and PDFs unless you explicitly request reissue.
+
+Leave the option off to keep using the actual issue time or the shared date selected in "Issue date".
+
 ## Review results and collect PDFs
 
 **View batches** shows the processing time, template and source course, issuing administrator, status and actions. Use the arrow to open a batch or the archive icon to download its available PDFs as a ZIP. A **Completed with errors** status is a reason to open the batch and inspect its results.

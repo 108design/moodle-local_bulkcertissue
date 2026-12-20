@@ -143,9 +143,10 @@ $issuer = \core_user::get_user((int)$batch->userid);
 $details = [
     [get_string('date', 'local_bulkcertissue'), userdate($batch->timecreated)],
     [get_string('adminuser', 'local_bulkcertissue'), $issuer ? s(fullname($issuer)) : get_string('unknown')],
-    [get_string('issuedate', 'local_bulkcertissue'), empty($scope['issuedate'])
+    [get_string('issuedate', 'local_bulkcertissue'), !empty($scope['usecompletiondate'])
+        ? get_string('usecompletiondate', 'local_bulkcertissue') : (empty($scope['issuedate'])
         ? get_string('issuedate_actual', 'local_bulkcertissue')
-        : userdate($scope['issuedate'], get_string('strftimedate', 'langconfig'), $scope['issuedatezone'] ?? 99)],
+        : userdate($scope['issuedate'], get_string('strftimedate', 'langconfig'), $scope['issuedatezone'] ?? 99))],
 ];
 if (isset($scope['component'])) {
     $details[] = [get_string('course'), !empty($scope['courseid'])

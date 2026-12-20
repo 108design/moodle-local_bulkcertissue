@@ -8,6 +8,10 @@
 "/README.md" -export-ignore -export-subst
 "/amd" -export-ignore -export-subst
 "/amd/build" -export-ignore -export-subst
+"/amd/build/autocomplete_guard.min.js" -export-ignore -export-subst
+"/amd/build/autocomplete_guard.min.js.map" -export-ignore -export-subst
+"/amd/build/completion_date.min.js" -export-ignore -export-subst
+"/amd/build/completion_date.min.js.map" -export-ignore -export-subst
 "/amd/build/context_help.min.js" -export-ignore -export-subst
 "/amd/build/context_help.min.js.map" -export-ignore -export-subst
 "/amd/build/context_help_53.min.js" -export-ignore -export-subst
@@ -15,6 +19,8 @@
 "/amd/build/context_help_legacy.min.js" -export-ignore -export-subst
 "/amd/build/context_help_legacy.min.js.map" -export-ignore -export-subst
 "/amd/src" -export-ignore -export-subst
+"/amd/src/autocomplete_guard.js" -export-ignore -export-subst
+"/amd/src/completion_date.js" -export-ignore -export-subst
 "/amd/src/context_help.js" -export-ignore -export-subst
 "/amd/src/context_help_53.js" -export-ignore -export-subst
 "/amd/src/context_help_legacy.js" -export-ignore -export-subst
@@ -27,6 +33,7 @@
 "/classes/local" -export-ignore -export-subst
 "/classes/local/admin_branding.php" -export-ignore -export-subst
 "/classes/local/award_request.php" -export-ignore -export-subst
+"/classes/local/completion_date.php" -export-ignore -export-subst
 "/classes/local/context_help.php" -export-ignore -export-subst
 "/classes/local/issuer.php" -export-ignore -export-subst
 "/classes/local/manager.php" -export-ignore -export-subst

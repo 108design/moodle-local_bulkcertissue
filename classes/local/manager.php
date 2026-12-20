@@ -52,6 +52,7 @@ class manager {
      * @param int $issuedate Optional issue date; zero preserves the actual time of issue.
      * @param int $courseid Course supplying certificate data.
      * @param int $cmid Course certificate module ID, or zero for independent template mode.
+     * @param bool $usecompletiondate Use each stored course completion timestamp.
      * @return stdClass
      */
     public static function process_batch(
@@ -63,14 +64,15 @@ class manager {
         bool $reissue,
         int $issuedate = 0,
         int $courseid = 0,
-        int $cmid = 0
+        int $cmid = 0,
+        bool $usecompletiondate = false
     ): stdClass {
         global $DB;
 
         $systemcontext = context_system::instance();
         require_capability('local/bulkcertissue:issue', $systemcontext);
 
-        if ($issuedate < 0 || $issuedate > time()) {
+        if (!$usecompletiondate && ($issuedate < 0 || $issuedate > time())) {
             throw new moodle_exception('invalidissuedate', 'local_bulkcertissue');
         }
 
@@ -83,9 +85,13 @@ class manager {
         }
         $target = target::resolve($courseid, $cmid, $templateid);
         preflight::require_complete($target);
+        if ($usecompletiondate) {
+            completion_date::require_course($target);
+            $issuedate = 0;
+        }
         $template = $target->template;
         $templateid = (int)$template->get_id();
-        $scope = ['issuedate' => $issuedate, 'issuedatezone' => \core_date::get_user_timezone(),
+        $scope = ['usecompletiondate' => $usecompletiondate, 'issuedate' => $issuedate, 'issuedatezone' => \core_date::get_user_timezone(),
             'courseid' => $courseid, 'cmid' => $cmid,
             'coursename' => $target->course->fullname ?? '', 'activityname' => $target->activity->name ?? '',
             'templatename' => $template->get_name(), 'component' => $target->component,
@@ -158,7 +164,7 @@ class manager {
             }
 
             try {
-                $result = issuer::issue($target, $user, $issuedate, $reissue);
+                $result = issuer::issue($target, $user, $issuedate, $reissue, $usecompletiondate);
                 $item->issueid = $result->id;
                 if ($result->existing) {
                     $item->status = 'alreadyissued';
@@ -184,7 +190,8 @@ class manager {
                     }
                 }
             } catch (\Throwable $e) {
-                $item->status = 'failed';
+                $item->status = $e instanceof moodle_exception && $e->errorcode === 'completionmissing'
+                    ? 'completionmissing' : 'failed';
                 $item->message = $e->getMessage();
                 $batch->failedcount++;
             }
@@ -483,6 +490,7 @@ class manager {
      */
     public static function status_label(string $status): string {
         $map = [
+            'completionmissing' => 'itemstatus_completionmissing',
             'notfound' => 'itemstatus_notfound',
             'duplicateininput' => 'itemstatus_duplicateininput',
             'alreadyissued' => 'itemstatus_alreadyissued',

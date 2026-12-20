@@ -20,10 +20,17 @@ require_once($CFG->libdir . '/formslib.php');
  * Form for batch issuing certificates.
  */
 class issue_form extends \moodleform {
+    /** Replace the submitted review marker with the freshly calculated preview. */
+    public function set_completion_review(string $review): void {
+        $this->_form->getElement('completionreview')->setValue($review);
+    }
     /**
      * Definition.
      */
     public function definition() {
+        global $PAGE;
+        $PAGE->requires->js_call_amd('local_bulkcertissue/autocomplete_guard', 'init');
+        $PAGE->requires->js_call_amd('local_bulkcertissue/completion_date', 'init');
         $mform = $this->_form;
         $templates = $this->_customdata['templates'] ?? [];
 
@@ -85,6 +92,14 @@ class issue_form extends \moodleform {
         $mform->addElement('html', \html_writer::span(\local_bulkcertissue\local\context_help::icon('issuedate'),
             'local-bulkcertissue-help-inline', ['data-bulkcertissue-control' => 'issuedate']));
 
+        $mform->addElement('advcheckbox', 'usecompletiondate', get_string('usecompletiondate', 'local_bulkcertissue'));
+        $mform->setDefault('usecompletiondate', 0);
+        $mform->addHelpButton('usecompletiondate', 'usecompletiondate', 'local_bulkcertissue');
+        $mform->addElement('html', \html_writer::span(\local_bulkcertissue\local\context_help::icon('issuedate'),
+            'local-bulkcertissue-help-inline', ['data-bulkcertissue-control' => 'usecompletiondate']));
+        $mform->addElement('hidden', 'completionreview', '');
+        $mform->setType('completionreview', PARAM_ALPHANUM);
+
         $mform->addElement('advcheckbox', 'sendemail', get_string('sendemail', 'local_bulkcertissue'));
         $mform->addElement('html', \html_writer::span(\local_bulkcertissue\local\context_help::icon('delivery'),
             'local-bulkcertissue-help-inline', ['data-bulkcertissue-control' => 'sendemail']));
@@ -119,9 +134,13 @@ class issue_form extends \moodleform {
                 ($data['targetmode'] ?? '') === 'activity' ? (int)($data['cmid'] ?? 0) : 0,
                 ($data['targetmode'] ?? '') === 'template' ? (int)($data['templateid'] ?? 0) : 0);
             \local_bulkcertissue\local\preflight::require_complete($target);
+            if (!empty($data['usecompletiondate'])) {
+                \local_bulkcertissue\local\completion_date::require_course($target);
+            }
         } catch (\moodle_exception $error) {
             $key = ($data['targetmode'] ?? '') === 'activity' ? 'cmid' : 'templateid';
-            $errors[$key] = $error->errorcode === 'missingcoursevalues' ? $error->getMessage() :
+            $errors[$error->errorcode === 'completionneedscourse' ? 'usecompletiondate' : $key] =
+                in_array($error->errorcode, ['missingcoursevalues', 'completionneedscourse'], true) ? $error->getMessage() :
                 get_string('invalidtarget', 'local_bulkcertissue');
         }
         if (($data['targetmode'] ?? '') === 'activity' && empty($data['courseid'])) {
@@ -131,7 +150,8 @@ class issue_form extends \moodleform {
             $errors['cmid'] = get_string('required');
         }
 
-        if (!empty($data['issuedate']) && ((int)$data['issuedate'] < 0 || (int)$data['issuedate'] > time())) {
+        if (empty($data['usecompletiondate']) && !empty($data['issuedate']) &&
+                ((int)$data['issuedate'] < 0 || (int)$data['issuedate'] > time())) {
             $errors['issuedate'] = get_string('invalidissuedate', 'local_bulkcertissue');
         }
 

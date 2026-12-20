@@ -19,8 +19,12 @@ defined('MOODLE_INTERNAL') || die();
  */
 final class issuer {
     /** Create or reuse an award while sharing the activity's recipient/template/course mutex. */
-    public static function issue(\stdClass $target, \stdClass $user, int $issuedate, bool $reissue): \stdClass {
-        $when = $issuedate ?: time();
+    public static function issue(\stdClass $target, \stdClass $user, int $issuedate, bool $reissue,
+            bool $usecompletiondate = false): \stdClass {
+        if ($usecompletiondate) {
+            completion_date::require_course($target);
+        }
+        $when = $usecompletiondate ? time() : ($issuedate ?: time());
         if ($when < 0 || $when > time()) {
             throw new \moodle_exception('invalidissuedate', 'local_bulkcertissue');
         }
@@ -39,6 +43,9 @@ final class issuer {
             $previous = manager::find_valid_issue($target->template->get_id(), $user->id, $courseid, $target->component);
             if ($previous && !$reissue) {
                 return (object)['id' => (int)$previous->id, 'existing' => true];
+            }
+            if ($usecompletiondate) {
+                $when = completion_date::timestamp($target, (int)$user->id);
             }
             component_class_callback(\tool_tenant\config::class, 'push_for_user', [$user->id]);
             try {

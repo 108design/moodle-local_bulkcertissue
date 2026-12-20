@@ -75,6 +75,7 @@ echo html_writer::start_tag('form', [
 echo html_writer::start_div('local-bulkcertissue-filter-field d-flex flex-column');
 echo html_writer::tag('label', get_string('template', 'local_bulkcertissue'), ['for' => 'bulkcertissue-template-filter', 'class' => 'small mb-1']);
 echo html_writer::select($templates, 'templateid', $templateid, false, ['id' => 'bulkcertissue-template-filter']);
+$PAGE->requires->js_call_amd('local_bulkcertissue/autocomplete_guard', 'init');
 $PAGE->requires->js_call_amd('core/form-autocomplete', 'enhance', ['#bulkcertissue-template-filter', false, false, get_string('search')]);
 echo html_writer::end_div();
 echo html_writer::start_div('local-bulkcertissue-filter-field d-flex flex-column');

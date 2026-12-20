@@ -49,6 +49,14 @@ PDF email is optional and off by default. Bulk issuing suppresses the normal iss
 
 Course text and supported images are saved with each new certificate. Later course edits do not update existing certificates. See the guide for expiry rules and the effect of regenerating a PDF after template changes.
 
+### Course completion dates
+
+Select "Use each participant’s course completion date" beside "Issue date" to date new certificates from each participant’s stored Moodle course completion timestamp. Select a source course in template mode, or load a course and choose its certificate activity. The option starts off and disables the manual date controls while selected.
+
+Submit the form to review the recipients and dates, then submit it again to confirm. Participants without a stored, positive completion timestamp at or before the current time are listed as skipped and receive no new certificate. Changes to the source, recipients or options require another review. The stored timestamp is used exactly; dates are displayed in your Moodle time zone. Relative activity expiry starts at that timestamp, while fixed expiry dates stay unchanged. Existing reusable certificates keep their original dates and PDFs unless you explicitly request reissue.
+
+Leave the option off to keep using the actual issue time or the shared date selected in "Issue date".
+
 ## Installation and permissions
 
 Install in `local/bulkcertissue` and complete the Moodle upgrade. Moodle 4.5–5.3 is supported. On Moodle 4.5, Tool Certificate and Course Certificate build 2025031804 or later are required. On Moodle 5.0–5.3, use their 5.0.12 releases (build 2026111000) or later compatible releases. Install the corresponding Certificate Multitool plugins for templates using their text, image or Flexible Date elements.
